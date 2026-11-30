@@ -45,7 +45,7 @@ if _ROOT_ENV.exists():
     load_dotenv(_ROOT_ENV)
 
 app = FastAPI(
-    title="Voice-First Urgent Blood & Platelet Donor Pre-Screening API",
+    title="USB API",
     version="3.0.0",
 )
 

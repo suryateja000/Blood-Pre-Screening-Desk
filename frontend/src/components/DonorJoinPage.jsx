@@ -137,7 +137,7 @@ export default function DonorJoinPage({ reqId }) {
       <div className="w-full max-w-[420px] bg-sand-50 text-ink-900 rounded-[24px] shadow-2xl p-6 space-y-5">
         <div className="flex items-center justify-between">
           <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-sage-100 text-forest-900">
-            Donor Pre-Screening
+            USB · Donor Pre-Screening
           </span>
           <span className="text-xs font-mono text-forest-800">{info?.requisition_number}</span>
         </div>

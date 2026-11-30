@@ -25,10 +25,10 @@ export default function Shell({
       >
         <div className="flex flex-col items-center gap-6">
           <div
-            className="w-10 h-10 rounded-xl bg-forest-800 border border-forest-700 flex items-center justify-center text-cream-100 font-numeral text-lg tracking-wide"
-            title="Blood Pre-Screening Desk"
+            className="w-10 h-10 rounded-xl bg-forest-800 border border-forest-700 flex items-center justify-center text-cream-100 font-numeral text-base tracking-wide"
+            title="USB"
           >
-            BP
+            USB
           </div>
 
           <nav className="flex flex-col items-center gap-3 mt-2">
@@ -68,7 +68,7 @@ export default function Shell({
           <header className="no-print flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-sm font-semibold text-cream-100/90 tracking-tight">
-                Blood Pre-Screening Desk
+                USB
               </span>
               {activeReq && (
                 <span className="px-3 py-1 rounded-full bg-forest-950/60 border border-forest-700 text-xs font-mono text-mint-400">
