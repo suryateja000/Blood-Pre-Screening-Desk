@@ -464,7 +464,10 @@ def start_public_donor_join(req_id: str, language: str = "English") -> Dict[str,
     lk_key = os.getenv("LIVEKIT_API_KEY", "").strip()
     lk_secret = os.getenv("LIVEKIT_API_SECRET", "").strip()
     if not (lk_url and lk_key and lk_secret):
-        raise HTTPException(status_code=400, detail="LiveKit credentials not configured.")
+        raise HTTPException(
+            status_code=400,
+            detail="Voice keys not set: configure LIVEKIT_URL, LIVEKIT_API_KEY, LIVEKIT_API_SECRET, and GOOGLE_API_KEY to enable live voice calls.",
+        )
 
     from livekit import api as lk_api
 
@@ -569,7 +572,10 @@ def mint_coordinator_token(req: LiveKitTokenRequest, sess: Dict[str, str] = Depe
     lk_key = os.getenv("LIVEKIT_API_KEY", "").strip()
     lk_secret = os.getenv("LIVEKIT_API_SECRET", "").strip()
     if not (lk_url and lk_key and lk_secret):
-        raise HTTPException(status_code=400, detail="LiveKit credentials are not configured in .env.")
+        raise HTTPException(
+            status_code=400,
+            detail="Voice keys not set: configure LIVEKIT_URL, LIVEKIT_API_KEY, LIVEKIT_API_SECRET, and GOOGLE_API_KEY to enable live voice calls.",
+        )
 
     from livekit import api as lk_api
 
