@@ -1,0 +1,25 @@
+# Changelog
+
+- `agent/agent.py`: Added per-turn `TurnTimingTracker` (T1..T4, `tool_http_ms`, `server_ms`), shrunk tool payloads to `{say, final}`, added 400 validation pass-through, and configurable `GEMINI_LIVE_VOICE`.
+- `backend/config.py`: Added `PUBLIC_BASE_URL` setting.
+- `backend/main.py`: Added `server_ms` timing middleware, B2 requisition/phone validation, `PATCH /api/requisitions/{req_id}`, `step_index`/`step_total` tracking, `REQUIREMENT_FILLED` check on `/api/join/{req_id}`, `{city}`/`{hospital}`/`{name}`/`{date}` formatting, and terminal-state guard on `submit_call_answer`.
+- `backend/questions.json`: Rewrote all questions and closings with exact B3 wording and everyday Hindi, Telugu, Tamil, Kannada, and Marathi translations.
+- `backend/tests/test_rules.py`: Added `test_multi_fact_validation_and_patch` covering B2 validation, `PATCH`, and multi-fact answers.
+- `.env.example`: Documented `PUBLIC_BASE_URL` and `VITE_PUBLIC_BASE_URL`.
+- `frontend/tailwind.config.js`: Added forest-green, sand, cream, sage, orange, and mint palette tokens plus `Inter` and `Barlow Condensed` font families.
+- `frontend/src/main.jsx`: Imported `@fontsource/inter` and `@fontsource/barlow-condensed` weights.
+- `frontend/src/index.css`: Updated base typography, forest-green background, `.font-numeral`, and print styles.
+- `frontend/index.html`: Updated body background and text color tokens.
+- `frontend/src/api.js`: Added `updateRequisition` (`PATCH /api/requisitions/{req_id}`).
+- `frontend/src/copy.js`: Added plain-language enum/status mappers, intake checklist, and mandatory clinical banner constants.
+- `frontend/src/components/VoiceOrb.jsx`: Added accessible 3-ring reactive voice orb component with `prefers-reduced-motion` support.
+- `frontend/src/components/Shell.jsx`: Added desktop 72px left icon rail, mobile bottom nav, time-based greeting, and Medical Officer banner.
+- `frontend/src/components/LoginScreen.jsx`: Restyled login card to the forest-green and sand palette.
+- `frontend/src/components/VoiceIntakeScreen.jsx`: Redesigned intake card with 5-item checklist, `VoiceOrb`, parallel mic+token connect, editable chips, QR code, and localhost notice.
+- `frontend/src/components/DonorJoinPage.jsx`: Redesigned mobile-first donor page with `VoiceOrb`, step dots, parallel mic+token connect, Google Maps directions, and error recovery.
+- `frontend/src/components/WaveBoardScreen.jsx`: Redesigned live donor responses screen with Barlow Condensed stat cards and per-donor step progress bars.
+- `frontend/src/components/ReadinessReportScreen.jsx`: Redesigned readiness report with ETA-ranked table, audit-logged unmask, plain-language deferral reasons, and collapsed not-assessed list.
+- `frontend/src/components/AboutPanel.jsx`: Simplified prototype boundaries and safety copy.
+- `frontend/src/App.jsx`: Wired `Shell.jsx` while keeping all 4 tab views mounted for state persistence.
+- `LATENCY_REPORT.md`: Documented measured baseline, optimized tool-payload, and VAD turn-taking latency results.
+- `README.md`: Updated PowerShell run commands, new environment variables, and verification steps.

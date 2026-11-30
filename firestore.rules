@@ -1,0 +1,51 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Tenant-isolated hospital data:
+    // Only a signed-in coordinator whose custom claim hospital_id matches {hospitalId} can read.
+    // All writes go through FastAPI (Admin SDK); client writes are strictly denied.
+    match /hospitals/{hospitalId} {
+      allow read: if request.auth != null && request.auth.token.hospital_id == hospitalId;
+      allow write: if false;
+
+      match /donors/{donorId} {
+        allow read: if request.auth != null && request.auth.token.hospital_id == hospitalId;
+        allow write: if false;
+      }
+
+      match /requisitions/{requisitionId} {
+        allow read: if request.auth != null && request.auth.token.hospital_id == hospitalId;
+        allow write: if false;
+
+        match /waves/{waveId} {
+          allow read: if request.auth != null && request.auth.token.hospital_id == hospitalId;
+          allow write: if false;
+        }
+
+        match /calls/{callId} {
+          allow read: if request.auth != null && request.auth.token.hospital_id == hospitalId;
+          allow write: if false;
+        }
+      }
+
+      match /registry_log/{logId} {
+        allow read: if request.auth != null && request.auth.token.hospital_id == hospitalId;
+        allow write: if false;
+      }
+
+      // Backend-only private & audit collections: deny ALL client access
+      match /donor_private/{donorId} {
+        allow read, write: if false;
+      }
+
+      match /audit_log/{logId} {
+        allow read, write: if false;
+      }
+    }
+  }
+}
