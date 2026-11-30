@@ -68,7 +68,7 @@ export default function Shell({
           <header className="no-print flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-sm font-semibold text-cream-100/90 tracking-tight">
-                USB
+                USaveBlood
               </span>
               {activeReq && (
                 <span className="px-3 py-1 rounded-full bg-forest-950/60 border border-forest-700 text-xs font-mono text-mint-400">

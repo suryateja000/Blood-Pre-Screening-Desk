@@ -1,4 +1,4 @@
-# USB — Voice-First Urgent Blood & Platelet Donor Pre-Screening
+# USaveBlood — Voice-First Urgent Blood & Platelet Donor Pre-Screening
 
 A demo-ready web prototype for Indian hospital blood banks, Red Cross units, and college NSS registries using **LiveKit Agents + Gemini Live + FastAPI + React (Vite + Tailwind)**.
 

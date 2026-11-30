@@ -45,7 +45,7 @@ if _ROOT_ENV.exists():
     load_dotenv(_ROOT_ENV)
 
 app = FastAPI(
-    title="USB API",
+    title="USaveBlood API",
     version="3.0.0",
 )
 

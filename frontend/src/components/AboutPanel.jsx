@@ -9,9 +9,9 @@ export default function AboutPanel() {
           <div className="w-10 h-10 rounded-full bg-forest-900 text-cream-100 flex items-center justify-center">
             <CheckCircle2 className="w-5 h-5" />
           </div>
-          <h2 className="text-xl font-semibold text-ink-900">About USB</h2>
+          <h2 className="text-xl font-semibold text-ink-900">About USaveBlood</h2>
           <p className="text-sm text-forest-800 leading-relaxed">
-            USB helps hospital blood banks capture urgent blood and platelet requirements by
+            USaveBlood helps hospital blood banks capture urgent blood and platelet requirements by
             voice, share a single screening link with volunteer donors, and organize confirmed pre-screened donors by
             estimated arrival time.
           </p>

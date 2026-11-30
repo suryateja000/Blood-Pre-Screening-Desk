@@ -81,7 +81,7 @@ export default function App() {
   if (!ready) {
     return (
       <div className="min-h-screen bg-forest-950 flex items-center justify-center text-cream-100 text-sm">
-        Loading USB...
+        Loading USaveBlood...
       </div>
     );
   }
