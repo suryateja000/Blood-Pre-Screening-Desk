@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { api } from "./api";
+import { api, getSessionToken, setSessionToken } from "./api";
 import AboutPanel from "./components/AboutPanel";
 import DonorJoinPage from "./components/DonorJoinPage";
-import LoginScreen from "./components/LoginScreen";
 import ReadinessReportScreen from "./components/ReadinessReportScreen";
 import Shell from "./components/Shell";
 import VoiceIntakeScreen from "./components/VoiceIntakeScreen";
@@ -14,14 +13,7 @@ export default function App() {
     return <DonorJoinPage reqId={joinReqId} />;
   }
 
-  const [authData, setAuthData] = useState(() => {
-    try {
-      const saved = sessionStorage.getItem("bp_auth_data");
-      return saved ? JSON.parse(saved) : null;
-    } catch {
-      return null;
-    }
-  });
+  const [ready, setReady] = useState(() => Boolean(getSessionToken()));
   const [screen, setScreen] = useState(() => {
     const s = sessionStorage.getItem("bp_screen") || "intake";
     return s === "waves" ? "responses" : s;
@@ -36,12 +28,32 @@ export default function App() {
   });
 
   useEffect(() => {
+    let active = true;
+    async function ensureSession() {
+      if (getSessionToken()) {
+        if (active) setReady(true);
+        return;
+      }
+      try {
+        const res = await api.login("APOLLO-VSKP-001", "DEMO-2026");
+        setSessionToken(res.session_token);
+      } catch {
+        // ignore and allow UI render
+      } finally {
+        if (active) setReady(true);
+      }
+    }
+    ensureSession();
+
     const onExpired = () => {
-      setAuthData(null);
-      setActiveReq(null);
+      setSessionToken("");
+      ensureSession();
     };
     window.addEventListener("bp:session-expired", onExpired);
-    return () => window.removeEventListener("bp:session-expired", onExpired);
+    return () => {
+      active = false;
+      window.removeEventListener("bp:session-expired", onExpired);
+    };
   }, []);
 
   useEffect(() => {
@@ -56,11 +68,6 @@ export default function App() {
     }
   }, [activeReq]);
 
-  function handleLoggedIn(res) {
-    setAuthData(res);
-    sessionStorage.setItem("bp_auth_data", JSON.stringify(res));
-  }
-
   async function handleReset() {
     try {
       await api.resetDemo();
@@ -71,15 +78,18 @@ export default function App() {
     setScreen("intake");
   }
 
-  if (!authData) {
-    return <LoginScreen onLoggedIn={handleLoggedIn} />;
+  if (!ready) {
+    return (
+      <div className="min-h-screen bg-forest-950 flex items-center justify-center text-cream-100 text-sm">
+        Loading Blood Pre-Screening Desk...
+      </div>
+    );
   }
 
   return (
     <Shell
       activeTab={screen}
       onSelectTab={setScreen}
-      hospitalName={authData.hospital?.name}
       activeReq={activeReq}
       onReset={handleReset}
     >

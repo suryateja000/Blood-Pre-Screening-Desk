@@ -5,7 +5,7 @@ services:
     plan: free
     buildCommand: |
       pip install -r backend/requirements.txt
-      cd frontend && npm ci && npm run build
+      cd frontend && npm install && npm run build
     startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
     envVars:
       - key: PYTHON_VERSION
