@@ -106,8 +106,12 @@ def require_coordinator(
     authorization: Optional[str] = Header(default=None),
     x_agent_key: Optional[str] = Header(default=None),
 ) -> Dict[str, str]:
+    agent_secret = os.getenv("AGENT_SECRET", "").strip()
     lk_secret = os.getenv("LIVEKIT_API_SECRET", "").strip()
-    if x_agent_key and lk_secret and x_agent_key == lk_secret:
+    if x_agent_key and (
+        (agent_secret and x_agent_key == agent_secret)
+        or (lk_secret and x_agent_key == lk_secret)
+    ):
         return {"hospital_id": DEMO_HOSPITAL_ID, "actor": "LiveKit Voice Agent"}
 
     if not authorization or not authorization.startswith("Bearer "):

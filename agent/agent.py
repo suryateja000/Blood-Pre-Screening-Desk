@@ -44,7 +44,7 @@ if _ROOT_ENV.exists():
 
 logger = logging.getLogger("blood-prescreening-agent")
 BACKEND_URL = os.getenv("BACKEND_URL", "http://127.0.0.1:8000").rstrip("/")
-AGENT_KEY = os.getenv("LIVEKIT_API_SECRET", "").strip()
+AGENT_KEY = os.getenv("AGENT_SECRET", "").strip() or os.getenv("LIVEKIT_API_SECRET", "").strip()
 
 
 @dataclass
